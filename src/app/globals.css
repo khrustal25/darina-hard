@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f7f4ef;
+  --sand: #eae2d8;
+  --beige: #d8c5af;
+  --oak: #a77d57;
+  --wood: #7a5134;
+  --taupe: #78685d;
+  --graphite: #343438;
+  --espresso: #29231f;
+  --white: #ffffff;
+  --line: color-mix(in srgb, var(--graphite) 14%, transparent);
+  --pos-m: center 15%;
+  --pos-d: center 18%;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-beige: var(--beige);
+  --color-oak: var(--oak);
+  --color-wood: #7a5134;
+  --color-taupe: var(--taupe);
+  --color-graphite: var(--graphite);
+  --color-espresso: var(--espresso);
+  --color-white: var(--white);
+  --font-sans: var(--font-manrope), "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  background: var(--ivory);
+}
+
+body {
+  overflow-x: clip;
+  background: var(--ivory);
+  color: var(--graphite);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+main :where(p, li, a, span, dt, dd) {
+  overflow-wrap: break-word;
+}
+
+/* Крупные display-заголовки не рвём посередине слова (й / ьное / нг). */
+main :where(h1, h2, h3) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+main :where(.grid) > * {
+  min-width: 0;
+}
+
+::selection {
+  background: var(--beige);
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 1px solid var(--oak);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 80;
+  transform: translateY(-160%);
+  background: var(--espresso);
+  color: var(--ivory);
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.portrait-media {
+  object-position: var(--pos-m);
+}
+
+@media (min-width: 1024px) {
+  .portrait-media {
+    object-position: var(--pos-d);
+  }
+}
+
+.menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--beige) transparent;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.ba-range {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.ba-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.ba-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+}
+
+.ba-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.ba-range::-moz-range-thumb {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+}
+
+.video-dialog {
+  width: min(64rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--ivory);
+  color: var(--graphite);
+}
+
+.video-dialog::backdrop {
+  background: color-mix(in srgb, var(--espresso) 78%, transparent);
+}
+
+.video-dialog:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
